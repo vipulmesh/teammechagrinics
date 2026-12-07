@@ -48,7 +48,9 @@
         <a href="projects.html" class="text-stone-600 group-hover:text-green-700 px-3 py-2 font-medium flex items-center">
           Projects <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
         </a>
-        <div class="absolute hidden group-hover:block bg-white border border-stone-100 shadow-xl rounded-xl mt-1 w-64 overflow-hidden">
+        <div class="absolute hidden group-hover:block bg-white border border-stone-100 shadow-xl rounded-xl mt-1 w-72 overflow-hidden">
+          <a href="prj4.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Multi-Row Weeder</a>
+          <a href="prj3.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Single Row Multi-Vegetable Transplanter 🌱</a>
           <a href="prj1.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Multi-Vegetable Transplanter 🌱</a>
           <a href="prj2.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Onion Harvester (Soon)</a>
         </div>
@@ -74,6 +76,8 @@
     <a href="teampg.html" class="block text-stone-600 font-medium text-lg">Our Team</a>
     <a href="projects.html" class="block text-stone-600 font-medium text-lg border-l-4 border-green-600 pl-3">Projects</a>
     <div class="pl-6 space-y-2">
+      <a href="prj4.html" class="block text-stone-500 text-sm italic">Multi-Row Weeder</a>
+      <a href="prj3.html" class="block text-stone-500 text-sm italic">Single Row Multi-Vegetable Transplanter</a>
       <a href="prj1.html" class="block text-stone-500 text-sm italic">Multi-Vegetable Transplanter</a>
       <a href="prj2.html" class="block text-stone-500 text-sm italic">Onion Harvester</a>
     </div>
@@ -129,6 +133,31 @@
       <div class="container mx-auto px-4 md:px-6">
         <div class="grid gap-8 md:gap-12 md:grid-cols-2">
 
+          <div class="project-card group bg-white rounded-2xl md:rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-2xl transition-all duration-500">
+            <div class="relative h-48 md:h-72 overflow-hidden bg-white">
+              <img src="assets/weeder_isometric.jpeg" alt="Multi-Row Weeder" class="project-image w-full h-full object-contain p-2 transition-transform duration-700">
+              <div class="absolute top-2 left-2 md:top-4 md:left-4 bg-yellow-400 px-2 py-1 md:px-4 md:py-1.5 rounded-full text-xs font-bold text-yellow-900 shadow-sm">
+                Smart AgriTech
+              </div>
+            </div>
+            <div class="p-6 md:p-8 lg:p-10">
+              <div class="flex flex-wrap gap-2 mb-3 md:mb-4">
+                <span class="bg-stone-100 text-stone-600 px-2 py-1 md:px-3 rounded-md text-xs font-semibold">Automation</span>
+                <span class="bg-stone-100 text-stone-600 px-2 py-1 md:px-3 rounded-md text-xs font-semibold">Computer Vision</span>
+                <span class="bg-stone-100 text-stone-600 px-2 py-1 md:px-3 rounded-md text-xs font-semibold">AgriTech</span>
+              </div>
+              <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-stone-900 mb-3 md:mb-4 group-hover:text-green-700 transition-colors">
+                Multi-Row Weeder
+              </h3>
+              <p class="text-sm md:text-base text-stone-600 leading-relaxed mb-6 md:mb-8">
+                Combines mechanical weeding with smart automation—using camera crop detection, Raspberry Pi processing, and STM32-controlled 180° blade actuation to remove weeds precisely between plants.
+              </p>
+              <a href="prj4.html" class="inline-flex items-center text-green-700 font-bold hover:gap-3 transition-all text-sm md:text-base">
+                Project Details 
+                <svg class="w-4 h-4 md:w-5 md:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+              </a>
+            </div>
+          </div>
 
  <div class="project-card group bg-white rounded-2xl md:rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-2xl transition-all duration-500">
             <div class="relative h-48 md:h-72 overflow-hidden">
@@ -318,7 +347,10 @@
 </script>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
   </script>
 </body>
 </html>

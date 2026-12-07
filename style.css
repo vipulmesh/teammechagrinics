@@ -418,6 +418,12 @@ body {
   opacity: 0.8;
 }
 
+@media (min-width: 1024px) {
+  #mobile-menu-button {
+    display: none;
+  }
+}
+
 #mobile-menu {
   z-index: 99;
   position: relative;

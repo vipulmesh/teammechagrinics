@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Row Weeder | Team MechAgrinics</title>
+  <meta name="description" content="The Team MechAgrinics Multi-Row Weeder combines mechanical weeding with smart camera detection, Raspberry Pi image processing, and STM32-controlled 180-degree blade actuation for efficient and precise weed removal." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Multi-Row Weeder | Team MechAgrinics" />
+  <meta property="og:description" content="Combining mechanical weeding with smart automation to provide a more efficient and precise solution for farmers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/weeder_isometric.jpeg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multi-Row Weeder | Team MechAgrinics" />
+  <meta name="twitter:description" content="Combining mechanical weeding with smart automation to provide a more efficient and precise solution for farmers." />
+  <meta name="twitter:image" content="assets/weeder_isometric.jpeg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-white/85 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="py-4 flex justify-between items-center">
+        <a href="index.html" class="flex items-center space-x-2">
+          <span class="text-xl md:text-2xl font-extrabold text-green-800 tracking-tight">Team MechAgrinics</span>
+        </a>
+        <nav class="hidden lg:flex items-center space-x-4">
+          <a href="index.html#hero" class="text-stone-600 hover:text-green-700 px-3 py-2 font-medium transition-colors">About Us</a>
+          <a href="teampg.html" class="text-stone-600 hover:text-green-700 px-3 py-2 font-medium transition-colors">Our Team</a>
+          <div class="relative group">
+            <a href="projects.html" class="text-green-700 px-3 py-2 font-bold flex items-center">
+              Projects <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+            </a>
+            <div class="absolute hidden group-hover:block bg-white border border-stone-100 shadow-xl rounded-xl mt-1 w-72 overflow-hidden">
+              <a href="prj4.html" class="block px-4 py-3 text-sm bg-green-50 text-green-700 font-semibold">Multi-Row Weeder</a>
+              <a href="prj3.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Single Row Multi-Vegetable Transplanter 🌱</a>
+              <a href="prj1.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Multi-Vegetable Transplanter 🌱</a>
+              <a href="prj2.html" class="block px-4 py-3 text-sm text-stone-600 hover:bg-green-50 hover:text-green-700">Onion Harvester</a>
+            </div>
+          </div>
+          <a href="achievements.html" class="text-stone-600 hover:text-green-700 px-3 py-2 font-medium transition-colors">Achievements</a>
+          <a href="alumni.html" class="text-stone-600 hover:text-green-700 px-3 py-2 font-medium transition-colors">Alumni</a>
+          <a href="contact.html" class="ml-2 bg-green-700 text-white px-5 py-2 rounded-full hover:bg-green-800 transition-all shadow-md hover:shadow-lg">
+            Get In Touch
+          </a>
+        </nav>
+
+        <button id="mobile-menu-button" class="lg:hidden text-stone-600 focus:outline-none">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-100 px-6 py-6 space-y-4 shadow-2xl">
+        <a href="index.html#hero" class="block text-stone-600 font-medium text-lg">About Us</a>
+        <a href="teampg.html" class="block text-stone-600 font-medium text-lg">Our Team</a>
+        <a href="projects.html" class="block text-green-700 font-bold text-lg border-l-4 border-green-600 pl-3">Projects</a>
+        <div class="pl-6 space-y-2">
+          <a href="prj4.html" class="block text-green-700 font-semibold text-sm italic">Multi-Row Weeder</a>
+          <a href="prj3.html" class="block text-stone-500 text-sm italic">Single Row Multi-Vegetable Transplanter</a>
+          <a href="prj1.html" class="block text-stone-500 text-sm italic">Multi-Vegetable Transplanter</a>
+          <a href="prj2.html" class="block text-stone-500 text-sm italic">Onion Harvester</a>
+        </div>
+        <a href="achievements.html" class="block text-stone-600 font-medium text-lg">Achievements</a>
+        <a href="alumni.html" class="block text-stone-600 font-medium text-lg">Alumni</a>
+        <a href="contact.html" class="block bg-green-700 text-white text-center px-5 py-3 rounded-xl font-bold">
+          Get In Touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Gradient -->
+  <section class="relative w-full h-[50vh] md:h-[60vh] bg-gradient-to-r from-green-700 via-green-600 to-green-500 flex items-center justify-center text-center px-4 md:px-6">
+    <div class="max-w-3xl">
+      <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-md">
+        Multi-Row Weeder
+      </h1>
+      <p class="mt-4 text-base md:text-lg lg:text-xl text-green-100 px-4">
+        Combining mechanical weeding with smart automation for efficient and precise weed removal.
+      </p>
+      <a href="#working" class="inline-block mt-4 md:mt-6 bg-white text-green-700 font-semibold px-5 py-2 md:px-6 md:py-3 rounded-full shadow hover:bg-green-100 transition text-sm md:text-base">
+        Learn More
+      </a>
+    </div>
+  </section>
+
+  <!-- Working of Machine Section -->
+  <section id="working" class="py-10 md:py-16 bg-green-50">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Working of Machine
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center px-4">
+        The <span class="font-semibold text-green-700">Multi-Row Weeder</span> uses a combination of mechanical operation and smart automation to remove weeds from crop fields. As the tractor moves forward, a camera detects crop plants and identifies their positions. The Raspberry Pi processes the images and calculates the required blade movement timing based on the crop position. This information is sent to the STM32 controller, which operates the motor through a motor driver. The motor rotates the weeding blade through a controlled 180° movement to remove weeds between individual plants while minimizing crop damage. The process repeats continuously as the machine moves through the field.
+      </p>
+    </div>
+  </section>
+
+  <!-- CAD Views & Photos Section -->
+  <section id="photos" class="py-10 md:py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Machine Design &amp; Views
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 mb-8 md:mb-12 max-w-3xl mx-auto text-center px-4">
+        Multi-angle CAD views of the Team MechAgrinics Multi-Row Weeder assembly.
+      </p>
+
+      <div class="max-w-6xl mx-auto space-y-6 md:space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+            <div class="p-3 md:p-4 bg-white">
+              <img
+                src="assets/weeder_isometric.jpeg"
+                alt="Multi-Row Weeder Isometric CAD View"
+                class="w-full aspect-[16/10] object-contain"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+              Isometric View
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+            <div class="p-3 md:p-4 bg-white">
+              <img
+                src="assets/weeder_perspective.jpeg"
+                alt="Multi-Row Weeder 3D Perspective CAD View"
+                class="w-full aspect-[16/10] object-contain"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+              3D Perspective View
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+            <div class="p-3 md:p-4 bg-white">
+              <img
+                src="assets/weeder_front.jpeg"
+                alt="Multi-Row Weeder Front Elevation CAD View"
+                class="w-full aspect-[16/10] object-contain"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+              Front View
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+            <div class="p-3 md:p-4 bg-white">
+              <img
+                src="assets/weeder_side.jpeg"
+                alt="Multi-Row Weeder Side Elevation CAD View"
+                class="w-full aspect-[16/10] object-contain"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+              Side View
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+            <div class="p-3 md:p-4 bg-white">
+              <img
+                src="assets/weeder_top.jpeg"
+                alt="Multi-Row Weeder Top Plan CAD View"
+                class="w-full aspect-[16/10] object-contain"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+              Top View
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inter-Row Weeding Mechanism Section -->
+  <section id="inter-row" class="py-10 md:py-16 bg-green-50">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Inter-Row Weeding Mechanism
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center px-4">
+        <span class="font-semibold text-green-700">Inter-row weeding</span> removes weeds growing between two adjacent crop rows. As the tractor moves forward, the fixed weeding blades operate in the spaces between crop rows, loosening and removing unwanted weeds without disturbing the crop plants.
+      </p>
+
+      <div class="max-w-5xl mx-auto mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_inter_row_isometric.jpeg"
+              alt="Inter-Row Weeding Mechanism Isometric CAD View"
+              class="w-full h-64 md:h-80 object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Isometric View
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_inter_row_side.jpeg"
+              alt="Inter-Row Weeding Mechanism Side CAD View"
+              class="w-full h-64 md:h-80 object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Side View
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inter-Plant Weeding Mechanism Section -->
+  <section id="inter-plant" class="py-10 md:py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Inter-Plant Weeding Mechanism
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center px-4">
+        <span class="font-semibold text-green-700">Inter-plant weeding</span> removes weeds growing between individual plants within the same crop row. A camera detects crop plants, and the control system calculates the blade movement timing. The motor-driven mechanism rotates the blade through a controlled 180° movement to remove weeds between plants while minimizing crop damage.
+      </p>
+
+      <div class="max-w-6xl mx-auto mt-8 md:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_inter_plant_isometric.jpeg"
+              alt="Inter-Plant Weeding Mechanism Isometric CAD View"
+              class="w-full aspect-[3/4] object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Isometric View
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_inter_plant_gear_drive.jpeg"
+              alt="Inter-Plant Weeding Mechanism Gear Drive CAD View"
+              class="w-full aspect-[3/4] object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Gear Drive Assembly
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_inter_plant_front.jpeg"
+              alt="Inter-Plant Weeding Mechanism Front CAD View"
+              class="w-full aspect-[3/4] object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Front View
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_inter_plant_mount.jpeg"
+              alt="Inter-Plant Weeding Mechanism Mounting and Shaft CAD View"
+              class="w-full aspect-[3/4] object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Mounting &amp; Shaft View
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automation Working Section -->
+  <section id="automation" class="py-10 md:py-16 bg-green-50">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Automation Working
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center px-4">
+        The <span class="font-semibold text-green-700">automation system</span> uses a camera to detect crop plants in real time. The Raspberry Pi processes the captured images and calculates the required blade movement timing. It sends the control signal to the STM32 microcontroller, which operates the motor driver. The motor driver controls the NEMA 34 stepper motor, which drives the mechanical linkage to rotate the weeding blade through 180°. This synchronized process helps remove weeds between crop plants while minimizing crop damage.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sprayer Working Section -->
+  <section id="sprayer" class="py-10 md:py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Sprayer Working
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center px-4">
+        Our <span class="font-semibold text-green-700">automatic pesticide spraying system</span> consists of four spray nozzles positioned to spray directly onto four maize crop rows. A rotary encoder detects tractor movement and sends signals to the controller. The controller activates the 12 V DC pump, which supplies pesticide from the 60-litre tank to all four nozzles. When the tractor stops, the pump automatically switches OFF. This ensures uniform pesticide application on maize leaves and stems while reducing unnecessary chemical usage.
+      </p>
+
+      <div class="max-w-2xl mx-auto mt-8 md:mt-10">
+        <figure class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white hover:shadow-xl transition-shadow duration-300">
+          <div class="p-3 md:p-4 bg-white">
+            <img
+              src="assets/weeder_sprayer_nozzle.jpg"
+              alt="Multi-Row Weeder Spray Boom and Nozzle CAD View"
+              class="w-full aspect-[4/3] object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-100 text-sm font-semibold text-stone-600 text-center">
+            Spray Boom &amp; Nozzle Assembly
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Our Multi-Row Weeder Section -->
+  <section id="why-choose" class="py-10 md:py-16 bg-green-50">
+    <div class="container mx-auto px-4 md:px-6 lg:px-12 xl:px-20">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-green-800 mb-4 md:mb-6 text-center">
+        Why Choose Our Multi-Row Weeder
+      </h2>
+      <p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center px-4">
+        Traditional weeding methods require significant manual labour, time and effort. Our <span class="font-semibold text-green-700">Team MechAgrinics Multi-Row Weeder</span> combines mechanical weeding with smart automation to provide a more efficient and precise solution for farmers.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-green-900 text-stone-200 pt-16 pb-8">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+        <div class="flex flex-col items-center md:items-start">
+          <h3 class="text-xl font-bold text-white mb-2">Team MechAgrinics</h3>
+          <p class="text-stone-400 text-sm mb-6">Revolutionizing Agriculture Through Technology</p>
+
+          <div class="rounded-lg overflow-hidden shadow-2xl w-full max-w-xs border border-green-800">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.442935277879!2d73.7438459751936!3d18.60032958252294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bb9f2343e06d%3A0x6400f9a2e6b5a351!2sJSPM&#39;s%20Rajarshi%20Shahu%20College%20of%20Engineering!5e0!3m2!1sen!2sin!4v1700000000000"
+              width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-6">Get In Touch</h3>
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-center justify-center md:justify-start">
+              <span class="text-yellow-500 mr-2">✉</span>
+              <a href="mailto:teammechagrinics2027@gmail.com" class="hover:text-white transition-colors">teammechagrinics2027@gmail.com</a>
+            </li>
+            <li>
+              <p class="font-medium text-stone-100">Captain - Nayan Wagh</p>
+              <p class="text-stone-400">+91 95799 43615</p>
+            </li>
+            <li>
+              <p class="font-medium text-stone-100">Vice-Captain - Siddharth Patare</p>
+              <p class="text-stone-400">+91 70587 77276</p>
+            </li>
+            <li class="pt-2">
+              <p class="text-xs uppercase tracking-widest text-stone-500 font-bold">Location</p>
+              <p class="text-stone-400">Mechanical Engineering Dept (D-Building),<br>JSPM's RSCOE, Tathawade, Pune-33</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col items-center md:items-start">
+          <h3 class="text-xl font-semibold text-white mb-6">Follow Our Journey</h3>
+          <div class="flex space-x-4 mb-8">
+            <a href="https://www.linkedin.com/company/rscoe-team-mechagrinics/" target="_blank" class="hover:scale-110 transition-transform">
+              <img src="https://img.icons8.com/color/48/linkedin.png" class="w-10 h-10" alt="LinkedIn" />
+            </a>
+            <a href="https://www.instagram.com/team_mechagrinics" target="_blank" class="hover:scale-110 transition-transform">
+              <img src="https://img.icons8.com/color/48/instagram-new.png" class="w-10 h-10" alt="Instagram" />
+            </a>
+          </div>
+          <div class="text-xs font-bold tracking-[0.2em] text-yellow-600 uppercase border-l-2 border-yellow-600 pl-4">
+            Fervency • Liberty • Synergy
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 pt-8 border-t border-green-800 text-center">
+        <p class="text-stone-500 text-sm">
+          &copy; <span id="current-year"></span> Team MechAgrinics RSCOE. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
